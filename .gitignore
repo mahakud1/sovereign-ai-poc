@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/vectordb/
+data/audit.db
+eval/results_*
+eval/report_*
+.write_test

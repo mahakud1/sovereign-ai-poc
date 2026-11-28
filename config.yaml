@@ -1,0 +1,45 @@
+# Sovereign AI POC - configuration
+# Everything here runs on this laptop. Ollama listens only on localhost.
+
+ollama_host: "http://127.0.0.1:11434"
+
+# Chat models offered in the UI dropdown (first one is the default).
+# supports_thinking: true -> we send think=False so the model answers directly (much faster on CPU).
+models:
+  - name: "qwen3:4b"
+    label: "Qwen3 4B (fast, default)"
+    origin: "Alibaba Cloud (China)"
+    license: "Apache 2.0"
+    params: "4B"
+    supports_thinking: true
+  - name: "qwen3:8b"
+    label: "Qwen3 8B (higher quality, slower)"
+    origin: "Alibaba Cloud (China)"
+    license: "Apache 2.0"
+    params: "8B"
+    supports_thinking: true
+  - name: "mistral"
+    label: "Mistral 7B (vendor-switch demo)"
+    origin: "Mistral AI (France)"
+    license: "Apache 2.0"
+    params: "7B"
+    supports_thinking: false
+
+embedding_model: "bge-m3"        # multilingual (English + Hindi), runs in Ollama
+
+paths:
+  docs: "data/docs"               # put PDFs / DOCX / TXT / MD here
+  vector_db: "data/vectordb"      # local Chroma database
+  audit_db: "data/audit.db"       # local SQLite audit log
+
+chunking:
+  chunk_chars: 900
+  overlap_chars: 150
+
+retrieval:
+  top_k: 4                        # keep small: long prompts are slow on CPU
+
+generation:
+  temperature: 0.1
+  num_ctx: 4096                   # context window; 4096 keeps RAM use and latency low
+  keep_alive: "1h"                # keep the model loaded between questions
