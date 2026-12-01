@@ -71,3 +71,11 @@ Run `ingest.bat` again whenever you add or change documents in `data\docs` (PDF,
 - Streamlit usage statistics and Chroma telemetry are disabled. Chroma never downloads a default model, because we supply our own embeddings.
 - Documents, the vector index and the audit log all stay in `data\`.
 - All models are open-weight under the Apache 2.0 or MIT licence. Their origin is shown in the app, so you can be transparent about it with clients.
+
+## 8. License
+
+Licensed under the [MIT License](LICENSE). The code is free to use, modify and share. The models it runs have their own licences (see section 7).
+
+---
+
+Made by **Srinivas Mahakud**. If this helped, star the repo.
